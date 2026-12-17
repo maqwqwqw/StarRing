@@ -1,0 +1,65 @@
+(event `CallSupport`
+  (params (Divide :type Boolean) (Strength :type "Float (double-precision)"))
+  (bind (cx cy cz) (`KismetMathLibrary.BreakVector` (`self.K2_GetActorLocation`)))
+  (for i (range 2)
+    (bind side (`KismetMathLibrary.SelectFloat` -1.0 1.0 (== i 0)))
+    (bind wingY (`KismetMathLibrary.SelectFloat` (`KismetMathLibrary.FClamp` (+ cy (* side 92.0)) -425.0 425.0) (* side 334.0) Divide))
+    (bind point (`KismetMathLibrary.MakeVector` (`KismetMathLibrary.SelectFloat` cx 690.0 Divide) wingY 0.0))
+    (bind ship (`|SpawnActorFromClass`
+      :`Class` "/Game/Blueprints/BP_EnemyAircraft.BP_EnemyAircraft_C"
+      :`SpawnTransform` (`KismetMathLibrary.MakeTransform` point (`KismetMathLibrary.MakeRotator` 0.0 0.0 0.0))
+      :`CollisionHandlingOverride` "AlwaysSpawn"))
+    (`/Game/Blueprints/BP_EnemyAircraft.ConfigureFleet` ship 3 false Strength)
+    (set `/Game/Blueprints/BP_EnemyAircraft.LaneY` ship wingY)
+    (set `/Game/Blueprints/BP_EnemyAircraft.Phase` ship (* side 1.56))
+    (set `/Game/Blueprints/BP_EnemyAircraft.CruiseX` ship (`KismetMathLibrary.SelectFloat` 142.0 235.0 Divide))
+    (set `/Game/Blueprints/BP_EnemyAircraft.NextFire` ship (+ (`GameplayStatics.GetTimeSeconds`) 0.64))
+    (if Divide
+      (`Actor.SetActorScale3D` ship (0.70 0.70 0.70))
+      (else (`/Game/Blueprints/BP_EnemyAircraft.AssignRole` ship (`KismetMathLibrary.SelectInt` 1 4 (== i 0)))))
+    (`self.Ripple` (`KismetMathLibrary.SelectInt` 2 4 Divide) 228.0 point)))
+
+(event `EnterCrown`
+  (set `self.CrownPhase` 1)
+  (set `self.CruiseX` 396.0)
+  (set `self.NextFire` (+ (`GameplayStatics.GetTimeSeconds`) 0.9))
+  (set `self.RetuneAt` (+ (`GameplayStatics.GetTimeSeconds`) 2.8))
+  (bind pilot (cast `/Game/Blueprints/BP_PlayerAircraft` (`GameplayStatics.GetPlayerPawn` 0)))
+  (set `self.Attune` (`KismetMathLibrary.Max` 1 (`/Game/Blueprints/BP_PlayerAircraft.MainRune` pilot)))
+  (`PrimitiveComponent.SetMaterial` (`self.Hull`) 0 "/Game/Art/OrbitUI/M_Sovereign.M_Sovereign")
+  (`self.SetActorScale3D` (3.48 3.48 3.48))
+  (`self.Ripple` 4 710.0 (`self.K2_GetActorLocation`)))
+
+(event `Retune`
+  (set `self.Attune` (+ 1 (mod (`self.Attune`) 5)))
+  (set `self.RetuneAt` (+ (`GameplayStatics.GetTimeSeconds`) 2.8))
+  (`self.Ripple` (`self.Attune`) 632.0 (`self.K2_GetActorLocation`)))
+
+(event `ShiftCrown`
+  (params (Stage :type Integer))
+  (set `self.CrownPhase` Stage)
+  (bind pilot (cast `/Game/Blueprints/BP_PlayerAircraft` (`GameplayStatics.GetPlayerPawn` 0)))
+  (`/Game/Blueprints/BP_PlayerAircraft.PlayCue` pilot 3)
+  (`self.Retune`)
+  (`self.CallSupport` false (* 0.021 (`self.BossMaxHealth`)))
+  (set `self.NextFire` (+ (`GameplayStatics.GetTimeSeconds`) 0.54))
+  (if (== Stage 3)
+    (set `self.CruiseX` 304.0)
+    (set `self.FastCycle` true)))
+
+(event `CrownFire`
+  (params (Origin :type "Vector Structure") (Aim :type "Vector Structure"))
+  (bind stage (`self.CrownPhase`))
+  (bind sweep (* 18.0 (`KismetMathLibrary.Sin` (* 1.48 (`self.MotionClock`)))))
+  (bind density (+ 9 (* 3 stage)))
+  (for ray (range density)
+    (bind bearing (+ sweep (* (/ 360.0 (`KismetMathLibrary.Conv_IntToDouble` density)) (`KismetMathLibrary.Conv_IntToDouble` ray))))
+    (bind heading (`KismetMathLibrary.RotateAngleAxis` (-1 0 0) bearing (0 0 1)))
+    (`self.FireHostileBolt` (+ (`self.K2_GetActorLocation`) (* heading 153.0)) heading))
+  (if (> stage 1)
+    (for i (range 2)
+      (bind side (`KismetMathLibrary.SelectFloat` -1.0 1.0 (== i 0)))
+      (bind gun (+ Origin (`KismetMathLibrary.MakeVector` 55.0 (* side 153.0) 0.0)))
+      (`self.FireHostileBolt` gun (`KismetMathLibrary.RotateAngleAxis` Aim (* side -6.0) (0 0 1)))))
+  (if (== stage 3)
+    (`self.FireHostileBolt` Origin Aim)))

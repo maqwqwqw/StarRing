@@ -1,0 +1,15 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+/Content/Developers/
+__pycache__/
+*.py[cod]
+*.sav
+.env
+.env.*
+*.pfx
+*.pem
+*.key

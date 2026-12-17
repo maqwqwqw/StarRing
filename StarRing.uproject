@@ -1,0 +1,12 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Games",
+    "Description": "Star Ring: Elemental Fighter",
+    "Plugins": [
+        {"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"]},
+        {"Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": ["Editor"]},
+        {"Name": "BlueprintToolsets", "Enabled": true, "TargetAllowList": ["Editor"]},
+        {"Name": "EditorToolset", "Enabled": true, "TargetAllowList": ["Editor"]}
+    ]
+}
