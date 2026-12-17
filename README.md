@@ -1,6 +1,22 @@
 # 星环：元素战机
 
-UE 5.9 蓝图战斗原型。打开 `StarRing.uproject` 后，在默认关卡 `L_TrainingOrbit` 中点击 **运行（Play）**。默认试玩窗口为 450 × 800，采用 9:16 竖屏布局。
+驾驶战机与一对僚机穿越三片星域。出发前选定武器，沿途选择强化路线，击败虚空星核后进入无尽模式。
+
+**[下载 Windows 64 位试玩版 v0.1.0（ZIP，约 343 MiB）](https://github.com/maqwqwqw/StarRing/releases/download/v0.1.0/StarRing-v0.1.0-Windows-x64.zip)** · [版本说明与校验值](https://github.com/maqwqwqw/StarRing/releases/tag/v0.1.0)
+
+完整解压 ZIP，打开 `StarRing` 文件夹，双击 **`StarRing.exe`**。请保留同目录下的 `Engine` 和 `StarRing` 文件夹。无需安装虚幻引擎。
+
+按 **Enter** 进行六波试飞，或按 **V** 进入星域远征。用 **WASD** 或方向键移动，战机和僚机自动开火。默认窗口为 450 × 800，采用 9∶16 竖屏布局。
+
+<p align="center">
+  <img src="ArtSource/Preview/Windows-v0.1.0/menu.png" width="31%" alt="整备界面与主副武器选择">
+  <img src="ArtSource/Preview/Windows-v0.1.0/Voyage.png" width="31%" alt="近星防御区航线选择">
+  <img src="ArtSource/Preview/Windows-v0.1.0/Movement.png" width="31%" alt="穿透激光与双僚机追踪导弹实战">
+</p>
+
+## 操作说明
+
+使用工程源码时，请用 UE 5.9 打开 `StarRing.uproject`，在默认关卡 `L_TrainingOrbit` 中点击 **运行（Play）**。
 
 | 操作 | 按键 |
 | --- | --- |
